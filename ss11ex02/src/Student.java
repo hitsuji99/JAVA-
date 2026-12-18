@@ -24,7 +24,7 @@ class Student {
 
 
     public void display() {
-        System.out.printf(  "| name : %20s | age : %5d | grade : %5f.2 |\n",name,age,grade);
+        System.out.printf(  "| name : %20s | age : %5d | grade : %5.2f |\n",name,age,grade);
     }
 }
 
