@@ -2,7 +2,7 @@ import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,11 +34,11 @@ public class RoomBookingManager implements IRoomBookingManager {
         Connection conn = null;
         try {
             conn = DatabaseConnection.getConnection();
-            CallableStatement call = conn.prepareCall("CALL add_booking(?, ?, ?, ?, ?, ?)");
+            CallableStatement call = conn.prepareCall("{call add_booking(?, ?, ?, ?, ?, ?)}");
             call.setString(1, booking.getCustomerName());
             call.setString(2, booking.getRoomType());
-            call.setTimestamp(3, Timestamp.valueOf(booking.getCheckInDate()));
-            call.setTimestamp(4, Timestamp.valueOf(booking.getCheckOutDate()));
+            call.setObject(3, booking.getCheckInDate());
+            call.setObject(4, booking.getCheckOutDate());
             call.setDouble(5, booking.getTotalPrice());
             call.setString(6, booking.getStatus());
             call.execute();
@@ -57,12 +57,12 @@ public class RoomBookingManager implements IRoomBookingManager {
         Connection conn = null;
         try {
             conn = DatabaseConnection.getConnection();
-            CallableStatement call = conn.prepareCall("CALL update_booking(?, ?, ?, ?, ?, ?, ?)");
+            CallableStatement call = conn.prepareCall("{call update_booking(?, ?, ?, ?, ?, ?, ?)}");
             call.setInt(1, booking.getBookingId());
             call.setString(2, booking.getCustomerName());
             call.setString(3, booking.getRoomType());
-            call.setTimestamp(4, Timestamp.valueOf(booking.getCheckInDate()));
-            call.setTimestamp(5, Timestamp.valueOf(booking.getCheckOutDate()));
+            call.setObject(4, booking.getCheckInDate());
+            call.setObject(5, booking.getCheckOutDate());
             call.setDouble(6, booking.getTotalPrice());
             call.setString(7, booking.getStatus());
             call.execute();
@@ -81,7 +81,7 @@ public class RoomBookingManager implements IRoomBookingManager {
         Connection conn = null;
         try {
             conn = DatabaseConnection.getConnection();
-            CallableStatement call = conn.prepareCall("CALL delete_booking(?)");
+            CallableStatement call = conn.prepareCall("{call delete_booking(?)}");
             call.setInt(1, bookingId);
             call.execute();
             return true;
@@ -161,8 +161,8 @@ public class RoomBookingManager implements IRoomBookingManager {
         booking.setBookingId(rs.getInt("booking_id"));
         booking.setCustomerName(rs.getString("customer_name"));
         booking.setRoomType(rs.getString("room_type"));
-        booking.setCheckInDate(rs.getTimestamp("check_in_date").toLocalDateTime());
-        booking.setCheckOutDate(rs.getTimestamp("check_out_date").toLocalDateTime());
+        booking.setCheckInDate(rs.getObject("check_in_date", LocalDateTime.class));
+        booking.setCheckOutDate(rs.getObject("check_out_date", LocalDateTime.class));
         booking.setTotalPrice(rs.getDouble("total_price"));
         booking.setStatus(rs.getString("status"));
         return booking;
