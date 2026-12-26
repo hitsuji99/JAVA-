@@ -12,6 +12,10 @@ public class ChatApplication {
     }
 
     public void displayMessages() {
+        if (messages.isEmpty()) {
+            System.out.println("Chưa có tin nhắn nào.");
+            return;
+        }
         System.out.println("Lịch sử chat:");
         for (Message message : messages) {
             System.out.println(message);
@@ -23,6 +27,10 @@ public class ChatApplication {
                 .filter(msg -> msg.getSender().equalsIgnoreCase(sender))
                 .collect(Collectors.toList());
 
+        if (filteredMessages.isEmpty()) {
+            System.out.println("Không tìm thấy tin nhắn.");
+            return;
+        }
         System.out.println("Tin nhắn từ " + sender + ":");
         filteredMessages.forEach(System.out::println);
     }
@@ -32,6 +40,10 @@ public class ChatApplication {
                 .filter(msg -> msg.getTimestamp().toLocalDate().equals(date.toLocalDate()))
                 .collect(Collectors.toList());
 
+        if (filteredMessages.isEmpty()) {
+            System.out.println("Không tìm thấy tin nhắn.");
+            return;
+        }
         System.out.println("Tin nhắn trong ngày " + date.toLocalDate() + ":");
         filteredMessages.forEach(System.out::println);
     }

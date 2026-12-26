@@ -1,5 +1,4 @@
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
 public class Main {
@@ -8,38 +7,40 @@ public class Main {
         ChatApplication chatApp = new ChatApplication();
 
         while (true) {
-            System.out.println("Nhập tên người gửi (hoặc 'exit' để thoát): ");
-            String sender = scanner.nextLine();
-            if (sender.equalsIgnoreCase("exit")) {
-                break;
-            }
+            System.out.println("\n--- Ứng dụng chat ---");
+            System.out.println("1. Gửi tin nhắn");
+            System.out.println("2. Xem lịch sử chat");
+            System.out.println("3. Lọc tin nhắn theo người gửi");
+            System.out.println("4. Lọc tin nhắn theo ngày");
+            System.out.println("0. Thoát");
+            String choice = Validator.getString(scanner, "Nhập lựa chọn: ").trim();
 
-            System.out.println("Nhập nội dung tin nhắn: ");
-            String content = scanner.nextLine();
-            chatApp.sendMessage(sender, content);
-
-            System.out.println("Nhập 'history' để xem lịch sử, hoặc 'filter' để lọc tin nhắn theo người gửi, hoặc 'date' để lọc theo ngày:");
-            String command = scanner.nextLine();
-
-            switch (command.toLowerCase()) {
-                case "history":
+            switch (choice) {
+                case "1":
+                    String sender = Validator.getString(scanner, "Nhập tên người gửi: ").trim();
+                    String content = Validator.getString(scanner, "Nhập nội dung tin nhắn: ");
+                    chatApp.sendMessage(sender, content);
+                    System.out.println("Đã gửi tin nhắn.");
+                    break;
+                case "2":
                     chatApp.displayMessages();
                     break;
-                case "filter":
-                    System.out.println("Nhập tên người gửi để lọc:");
-                    String filterSender = scanner.nextLine();
+                case "3":
+                    String filterSender = Validator.getString(scanner, "Nhập tên người gửi để lọc: ").trim();
                     chatApp.filterMessagesBySender(filterSender);
                     break;
-                case "date":
-                    LocalDateTime date = Validator.getDate(scanner,"Nhập ngày (dd-MM-yyyy):");
+                case "4":
+                    LocalDateTime date = Validator.getDate(scanner, "Nhập ngày (dd-MM-yyyy): ");
                     chatApp.filterMessagesByDate(date);
                     break;
+                case "0":
+                    System.out.println("Đã thoát chương trình.");
+                    scanner.close();
+                    return;
                 default:
-                    System.out.println("Lệnh không hợp lệ.");
+                    System.out.println("Lựa chọn không hợp lệ.");
                     break;
             }
         }
-
-        scanner.close();
     }
 }
