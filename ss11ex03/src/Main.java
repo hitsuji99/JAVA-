@@ -1,39 +1,46 @@
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
+import java.time.LocalDateTime;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        // Tạo danh sách người dùng
-        List<User> users = Arrays.asList(
-                new User("alice", "alice@example.com"),
-                new User("bob", "bob@example.com"),
-                new User("charlie", "charlie@example.com")
-        );
+        Scanner scanner = new Scanner(System.in);
+        ChatApplication chatApp = new ChatApplication();
 
-        // Tìm kiếm người dùng theo username
-        Optional<User> userOptional = findUserByUsername(users, "bob");
+        while (true) {
+            System.out.println("\n--- Ứng dụng chat ---");
+            System.out.println("1. Gửi tin nhắn");
+            System.out.println("2. Xem lịch sử chat");
+            System.out.println("3. Lọc tin nhắn theo người gửi");
+            System.out.println("4. Lọc tin nhắn theo ngày");
+            System.out.println("0. Thoát");
+            String choice = Validator.getString(scanner, "Nhập lựa chọn: ").trim();
 
-        // Sử dụng các phương thức của Optional
-        if (userOptional.isPresent()) {
-            System.out.println("Người dùng tìm thấy: " + userOptional.get());
-        } else {
-            System.out.println("Không tìm thấy người dùng.");
+            switch (choice) {
+                case "1":
+                    String sender = Validator.getString(scanner, "Nhập tên người gửi: ").trim();
+                    String content = Validator.getString(scanner, "Nhập nội dung tin nhắn: ");
+                    chatApp.sendMessage(sender, content);
+                    System.out.println("Đã gửi tin nhắn.");
+                    break;
+                case "2":
+                    chatApp.displayMessages();
+                    break;
+                case "3":
+                    String filterSender = Validator.getString(scanner, "Nhập tên người gửi để lọc: ").trim();
+                    chatApp.filterMessagesBySender(filterSender);
+                    break;
+                case "4":
+                    LocalDateTime date = Validator.getDate(scanner, "Nhập ngày (dd-MM-yyyy): ");
+                    chatApp.filterMessagesByDate(date);
+                    break;
+                case "0":
+                    System.out.println("Đã thoát chương trình.");
+                    scanner.close();
+                    return;
+                default:
+                    System.out.println("Lựa chọn không hợp lệ.");
+                    break;
+            }
         }
-
-        // Sử dụng orElse để cung cấp giá trị mặc định
-        User defaultUser = userOptional.orElse(new User("default", "default@example.com"));
-        System.out.println("Người dùng (mặc định nếu không tìm thấy): " + defaultUser);
-
-        // Sử dụng ifPresent để thực hiện hành động nếu có giá trị
-        userOptional.ifPresent(user -> System.out.println("Email của người dùng: " + user.getEmail()));
     }
-
-    // Phương thức trả về Optional<User>
-    private static Optional<User> findUserByUsername(List<User> users, String username) {
-        return users.stream()
-                .filter(user -> user.getUsername().equals(username))
-                .findFirst();
-    }
-
 }
