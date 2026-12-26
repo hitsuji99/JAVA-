@@ -1,13 +1,17 @@
 import java.util.List;
+import java.util.function.Predicate;
 
 public interface ProductProcessor {
     double calculateTotalValue(List<Product> products);
 
-    default boolean hasExpensiveProduct(List<Product> products) {
-        return products.stream().anyMatch(product -> product.getPrice() > 100);
+    static void printProductList(List<Product> products) {
+        for (Product product : products) {
+            System.out.println(product);
+        }
     }
 
-    static void printProductList(List<Product> products) {
-        products.forEach(System.out::println);
+    default boolean hasExpensiveProduct(List<Product> products) {
+        Predicate<Product> isExpensive = product -> product.getPrice() > 100;
+        return products.stream().anyMatch(isExpensive);
     }
 }
