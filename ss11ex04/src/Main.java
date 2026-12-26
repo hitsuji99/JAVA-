@@ -22,7 +22,7 @@ public class Main {
             System.out.println("0. Exit");
             System.out.print("Enter your choice: ");
             choice = scanner.nextInt();
-            scanner.nextLine(); // Consume newline
+            scanner.nextLine();
 
             switch (choice) {
                 case 1:
@@ -55,7 +55,7 @@ public class Main {
     private static void addProduct() {
         System.out.print("Enter Product ID: ");
         int id = scanner.nextInt();
-        scanner.nextLine(); // Consume newline
+        scanner.nextLine();
         System.out.print("Enter Product Name: ");
         String name = scanner.nextLine();
         System.out.print("Enter Product Price: ");
@@ -68,7 +68,7 @@ public class Main {
         System.out.print("Enter Product ID to edit: ");
         int id = scanner.nextInt();
         if (productMap.containsKey(id)) {
-            scanner.nextLine(); // Consume newline
+            scanner.nextLine();
             System.out.print("Enter new Product Name: ");
             String name = scanner.nextLine();
             System.out.print("Enter new Product Price: ");
